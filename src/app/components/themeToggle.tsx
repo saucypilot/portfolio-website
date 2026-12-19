@@ -4,19 +4,21 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  const isDark =
-    mounted && (theme === "dark" || (theme === "system" && resolvedTheme === "dark"));
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
     <button
       className="themeToggle"
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => {
+        const currentlyDark = document.documentElement.classList.contains("dark");
+        setTheme(currentlyDark ? "light" : "dark");
+      }}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       aria-pressed={isDark}
       data-mounted={mounted}

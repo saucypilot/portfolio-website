@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #e7e7d6;
-  --ink: #1e1e1d;
-  --signal: #f86d00;
-  --muted: #6f7068;
+  --paper: #fcfdfd;
+  --ink: #17354a;
+  --signal: #a62f2b;
+  --muted: #5e6668;
   --rule: rgb(30 30 29 / 20%);
   --header-height: 72px;
   --page-gutter: clamp(1rem, 3vw, 2.5rem);
   --max-width: 1600px;
+  --font-jetbrains-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-archivo-black: "Arial Black", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 
 :root.dark {
-  --paper: #1e1e1d;
-  --ink: #e7e7d6;
-  --muted: #aaa99c;
+  --paper: #102b42;
+  --ink: #e2f1fb;
+  --signal: #ff8980;
+  --muted: #b9c0c2;
   --rule: rgb(231 231 214 / 22%);
   color-scheme: dark;
 }
@@ -44,12 +46,16 @@ html::-webkit-scrollbar {
 }
 
 body {
+  --grid: color-mix(in srgb, var(--ink) 4%, transparent);
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 15px;
@@ -58,6 +64,14 @@ body {
 
 main {
   animation: pageEnter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:is(.archiveHero, .aboutHero, .skillsHero) h1 {
+  margin: clamp(1.8rem, 4vw, 4rem) 0;
+  padding-left: clamp(1rem, 2vw, 2rem);
+  border-left: 3px solid var(--signal);
+  font: 700 clamp(3rem, 7vw, 7rem)/.96 Arial, sans-serif;
+  letter-spacing: -.055em;
 }
 
 .scrollProgress {
@@ -123,7 +137,7 @@ main {
   opacity: 0;
   background: radial-gradient(
     circle at var(--glow-x) var(--glow-y),
-    rgb(248 109 0 / 12%),
+    rgb(152 160 163 / 12%),
     transparent 42%
   );
   transition: opacity 220ms ease;
@@ -161,7 +175,7 @@ a:focus-visible {
 
 ::selection {
   background: var(--signal);
-  color: #11110f;
+  color: var(--paper);
 }
 
 .skipLink {
@@ -171,7 +185,7 @@ a:focus-visible {
   z-index: 2000;
   padding: 0.75rem 1rem;
   background: var(--signal);
-  color: #11110f;
+  color: var(--paper);
   font-weight: 700;
   text-transform: uppercase;
   transform: translateY(-150%);
@@ -205,6 +219,8 @@ a:focus-visible {
 }
 
 .wordmark {
+  text-transform: uppercase;
+  font-weight: 900;
   width: max-content;
   font-family: var(--font-archivo-black), sans-serif;
   font-size: 1.15rem;
@@ -308,9 +324,6 @@ a:focus-visible {
   transform: rotate(135deg) scale(0.82);
 }
 
-.themeToggle[data-mounted="false"] {
-  cursor: wait;
-}
 
 .siteFooter {
   width: min(100%, var(--max-width));

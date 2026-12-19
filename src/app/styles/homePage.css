@@ -1,385 +1,272 @@
-.homePage {
-  width: min(100%, var(--max-width));
-  margin: 0 auto;
-  padding: var(--header-height) var(--page-gutter) 0;
+.flightHome {
+  width: min(100%, 1520px);
+  margin: var(--header-height) auto 0;
+  padding: 0 clamp(1rem, 4vw, 4rem);
+  font-family: Arial, Helvetica, sans-serif;
 }
-
-.hero {
-  min-height: calc(100svh - var(--header-height));
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.5rem, 4vh, 3rem) 0 1.25rem;
-}
-
-.heroEyebrow,
-.heroFooter,
-.sectionLabel,
-.lookbookMeta,
-.frameLabel {
-  font-size: 0.65rem;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.heroEyebrow,
-.heroFooter {
-  display: flex;
+.flightHero {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  gap: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  margin-top: 2rem; border: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
 }
-
-.heroEyebrow {
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--rule);
+.flightIntro h1,
+.flightHome h2,
+.flightHome h3 {
+  margin: 0;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  font-weight: 700;
 }
-
-.availability {
+.flightIntro h1 {
+  font: 900 clamp(3.5rem, 6.7vw, 7rem)/.87 "Arial Black", Arial, sans-serif;
+}
+.flightIntro h1 span {
+  color: var(--signal);
+}
+.flightRole {
+  margin: 0.3em 0 0.8em;
+  font: bold clamp(.9rem, 1.5vw, 1.35rem) var(--font-jetbrains-mono);
+  letter-spacing: .04em;
+}
+.flightFocus,
+.flightProfile p {
+  max-width: 36ch;
+  line-height: 1.5;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+}
+.flightAction {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.availability i {
-  width: 0.55rem;
-  height: 0.55rem;
+  gap: 2em;
+  padding: 0.86em 1.2em;
   background: var(--signal);
-  animation: statusPulse 2s ease-in-out infinite;
-}
-
-.heroIndex {
-  color: var(--signal);
-}
-
-.heroComposition {
-  position: relative;
-  flex: 1;
-  min-height: 540px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 390px);
-  gap: clamp(2rem, 4vw, 5rem);
-  align-items: center;
-  padding: clamp(2rem, 5vh, 4rem) 0;
-}
-
-.heroTitle {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  font-family: var(--font-archivo-black), sans-serif;
-  font-size: clamp(4rem, 8vw, 9.5rem);
-  font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.065em;
-  text-transform: uppercase;
-}
-
-.heroTitle span {
-  display: block;
-  animation: titleReveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.heroTitle span:nth-child(2) {
-  margin-left: clamp(0rem, 2vw, 2.5rem);
-  animation-delay: 90ms;
-}
-
-.heroTitle span:nth-child(3) {
-  animation-delay: 180ms;
-}
-
-.portrait {
-  position: relative;
-  z-index: 0;
-  justify-self: end;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-.portraitImage {
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border: 1px solid var(--rule);
-  background: var(--ink);
-}
-
-.portraitImage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.15);
-  transform: scale(1.03);
-}
-
-.portrait figcaption {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 0.55rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.heroFooter {
-  align-items: flex-end;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-}
-
-.heroFooter p {
-  max-width: 44ch;
-  margin: 0;
-}
-
-.heroFooter a {
-  color: var(--signal);
+  color: var(--paper);
   text-decoration: none;
+  margin-top: 1.4rem;
+  font-weight: 700;
 }
-
-.artifactSection,
-.profileSection,
-.contactSection {
-  padding-top: clamp(5rem, 10vw, 10rem);
+.aircraftSheet {
+  margin: 0;
+  min-width: 0;
+  border-left: 1px solid var(--ink);
 }
-
-.sectionLabel {
+.aircraftSheet figcaption,
+.viewBar {
   display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font:
+    0.68rem/1.4 var(--font-jetbrains-mono),
+    monospace;
+}
+.aircraftSheet figcaption {
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
-}
-
-.sectionLabel b {
-  color: var(--signal);
-}
-
-.sectionLabel > span:last-child {
-  color: var(--muted);
-  text-align: right;
-}
-
-.artifactHeading {
-  display: grid;
-  grid-template-columns: 1.6fr 0.6fr;
-  gap: clamp(2rem, 6vw, 7rem);
-  align-items: end;
-  padding: clamp(2.5rem, 6vw, 6rem) 0 clamp(2rem, 4vw, 4rem);
-}
-
-.artifactHeading h2,
-.profileGrid h2,
-.contactGrid h2 {
-  max-width: 18ch;
-  margin: 0;
-  font-family: var(--font-archivo-black), sans-serif;
-  font-size: clamp(2.5rem, 6vw, 6.5rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule);
   text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
-
-.artifactHeading p,
-.profileCopy p {
-  max-width: 48ch;
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.75;
+.aircraftSheet figcaption strong::before {
+  content: "";
+  display: inline-block;
+  background: var(--signal);
+  width: 1.25rem;
+  height: 2px;
+  margin: 0 0.55rem 0.22rem 0;
 }
-
-.roomFrame {
-  position: relative;
-  padding: 2.25rem 0;
-  border: 1px solid var(--ink);
-  background: #0a0a0a;
-  color: #e7e7d6;
-}
-
-.roomCanvas {
-  position: relative;
+.aircraftPlot {
+  display: block;
   width: 100%;
-  height: min(74vh, 820px);
-  min-height: 460px;
-  cursor: grab;
   touch-action: pan-y;
+  cursor: grab;
+  background-color: color-mix(in srgb, var(--paper) 93%, #a2a6a8);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0.5px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0.5px);
+  background-size: 26px 26px;
 }
-
-.roomCanvas:active {
+.aircraftPlot:active {
   cursor: grabbing;
 }
-
-.roomStatus {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  z-index: 3;
-  pointer-events: none;
-  color: #e7e7d6;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.drawingNotes path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 0.85;
 }
-
-.frameLabel {
-  position: absolute;
-  right: 1rem;
-  left: 1rem;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
+.drawingNotes text {
+  fill: var(--signal);
+  font:
+    10px var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 0.1em;
 }
-
-.frameLabelTop {
-  top: 0.75rem;
+.airframe {
+  transform-origin: center;
+  animation: bank-in 1.2s ease-out both;
 }
-
-.frameLabelBottom {
-  bottom: 0.75rem;
+@keyframes bank-in {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(0);
+  }
 }
-
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-top: 2rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--ink);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
+.viewBar {
+  padding: 0.55rem 1rem; border-top: 1px solid var(--rule);
 }
-
-.textLink span,
-.contactAction span {
+.viewBar button {
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid transparent;
+}
+.viewBar button[aria-pressed="true"] {
   color: var(--signal);
-  transition: transform 180ms ease;
+  border-color: var(--rule);
 }
-
-.textLink:hover span,
-.contactAction:hover span {
-  transform: translate(0.2rem, -0.2rem);
+.viewBar span {
+  margin-left: auto;
+  color: var(--muted);
 }
-
-.profileGrid,
-.contactGrid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: clamp(2rem, 8vw, 9rem);
-  padding: clamp(3rem, 8vw, 8rem) 0;
+.featuredWork {
+  padding: 2.2rem 0 3rem;
 }
-
-.profileCopy {
-  align-self: end;
-}
-
-.contactSection {
-  padding-bottom: clamp(5rem, 10vw, 10rem);
-}
-
-.contactGrid h2 {
-  max-width: 14ch;
-}
-
-.contactAction {
-  align-self: end;
+.featuredWork header {
   display: flex;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+.flightHome h2 {
+  font-size: clamp(1.8rem, 3.1vw, 3.2rem);
+}
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.featuredProject {
   text-decoration: none;
-  text-transform: uppercase;
 }
-
-@keyframes titleReveal {
-  from { opacity: 0; transform: translateY(0.65em); }
-  to { opacity: 1; transform: translateY(0); }
+.projectPreview {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #191c1e;
 }
-
-@keyframes statusPulse {
-  50% { opacity: 0.35; }
+.projectPreview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
-
-@media (max-width: 900px) {
-  .heroComposition {
-    min-height: auto;
+.featuredProject:hover img {
+  transform: scale(1.025);
+}
+.projectCaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.8rem 0 0.4rem;
+}
+.projectCaption span {
+  color: var(--signal);
+}
+.projectCaption h3 {
+  font-size: clamp(1.3rem, 2vw, 2.2rem);
+}
+.featuredProject small,
+.flightProfile a,
+.featuredWork header a {
+  font:
+    0.78rem var(--font-jetbrains-mono),
+    monospace;
+}
+.flightProfile {
+  border-top: 1px solid var(--rule);
+  padding: 2.75rem 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.flightProfile img {
+  filter: grayscale(1);
+}
+.flightProfile p {
+  max-width: 55ch;
+  margin: 0.7em 0;
+}
+.flightProfile > a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .flightHero {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: flex-start;
-    padding-top: 4rem;
+    gap: 2rem;
+    padding: 2rem 0;
   }
-
-  .heroTitle {
-    font-size: clamp(3.5rem, 13vw, 7.5rem);
+  .flightFocus {
+    max-width: 45ch;
   }
-
-  .portrait {
-    justify-self: end;
-    width: clamp(190px, 38vw, 320px);
-  }
-
-  .artifactHeading,
-  .profileGrid,
-  .contactGrid {
+}
+@media (max-width: 560px) {
+  .featuredGrid {
     grid-template-columns: 1fr;
   }
-
-}
-
-@media (max-width: 600px) {
-  .hero {
-    min-height: calc(100svh - var(--header-height));
+  .flightProfile {
+    flex-wrap: wrap;
   }
-
-  .heroEyebrow > span:last-child,
-  .heroFooter a {
-    display: none;
-  }
-
-  .heroComposition {
-    min-height: auto;
-    padding-top: 3rem;
-  }
-
-  .heroTitle {
-    font-size: clamp(3.3rem, 17vw, 6rem);
-    line-height: 0.83;
-  }
-
-  .heroTitle span:nth-child(2) {
+  .flightProfile > a {
     margin-left: 0;
   }
-
-  .portrait {
-    width: min(72vw, 280px);
+  .aircraftSheet figcaption {
+    font-size: 0.59rem;
   }
-
-  .artifactHeading h2,
-  .profileGrid h2,
-  .contactGrid h2 {
-    font-size: clamp(2.6rem, 12vw, 4rem);
-  }
-
-  .roomCanvas {
-    height: 58vh;
-    min-height: 420px;
-  }
-
-  .frameLabelBottom span:last-child {
-    display: none;
-  }
-
+}
+@media (max-width: 560px) { .drawingNotes text { font-size: 15px; } }
+.flightIntro { padding: clamp(1.25rem, 2.5vw, 3rem); }
+.flightIntro h1, .flightRole, .flightHome h2, .flightAction, .fileMeta, .viewBar {
+  text-transform: uppercase;
+}
+.flightIntro, .featuredProject, .viewBar, .aircraftSheet figcaption {
+  background: var(--paper);
+}
+.flightAction, .flightFocus, .fileMeta {
+  font: .85rem/1.55 var(--font-jetbrains-mono);
+}
+.flightRole { margin: 1.2rem 0 .8rem; color: var(--signal); }
+.aircraftPlot {
+  background-size: 16px 16px;
+  background-color: color-mix(in srgb, var(--paper) 96%, #879496);
+}
+.skin { fill: color-mix(in srgb, var(--paper) 78%, #9ca1a4); }
+.redLine { stroke: var(--signal); stroke-width: 3; }
+.planDrawing { animation: traceDrawing 1.25s ease-out both; }
+@keyframes traceDrawing {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+.viewBar button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.featuredGrid { gap: 0; border: 1px solid var(--ink); }
+.featuredProject { padding: 0 1rem 1rem; }
+.featuredProject + .featuredProject { border-left: 1px solid var(--ink); }
+.fileMeta { display: flex; justify-content: space-between; padding: .7rem 0; font-size: .72rem; letter-spacing: .09em; }
+.projectPreview img { filter: grayscale(1); }
+.featuredProject:is(:hover,:focus-visible) img { filter: none; }
+@media (max-width:800px) {
+  .flightHero { padding: 0; gap: 0; margin-top: 1rem; }
+  .aircraftSheet { border-left: none; border-top: 1px solid var(--ink); }
+  .flightIntro h1 { font-size: clamp(3rem, 11vw, 4rem); }
+  .flightIntro h1 br { display: none; }
+  .flightRole { margin: .8rem 0; }
+  .viewBar, .aircraftSheet figcaption { padding: .5rem; font-size: .6rem; }
+  .viewBar button { padding: .5rem .35rem; }
+}
+@media(max-width:560px) {
+  .featuredProject + .featuredProject { border-left: none; border-top: 1px solid var(--ink); }
+  .featuredWork header a { white-space: nowrap; }
 }

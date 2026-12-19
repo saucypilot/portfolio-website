@@ -4,12 +4,6 @@
   padding: calc(var(--header-height) + 2rem) var(--page-gutter) clamp(6rem, 10vw, 10rem);
 }
 
-.aboutHero {
-  min-height: calc(100svh - var(--header-height) - 2rem);
-  display: flex;
-  flex-direction: column;
-}
-
 .aboutLabel {
   display: flex;
   justify-content: space-between;
@@ -29,19 +23,6 @@
 
 .aboutLabel span:last-child {
   color: var(--muted);
-}
-
-.aboutHero h1 {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  margin: clamp(2rem, 5vw, 5rem) 0;
-  font-family: var(--font-archivo-black), sans-serif;
-  font-size: clamp(5rem, 14vw, 14rem);
-  font-weight: 400;
-  line-height: 0.75;
-  letter-spacing: -0.08em;
-  text-transform: uppercase;
 }
 
 .aboutLead {
@@ -309,10 +290,6 @@
 }
 
 @media (max-width: 760px) {
-  .aboutHero h1 {
-    font-size: clamp(4.2rem, 22vw, 8rem);
-  }
-
   .aboutLead,
   .interestsIntro,
   .experienceIntro {

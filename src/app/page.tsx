@@ -1,115 +1,81 @@
-import Image from "next/image";
 import Link from "next/link";
-import Room from "./components/threeJSLandingPage";
+import Image from "next/image";
+import AircraftDrawing from "./components/AircraftDrawing";
+import { projects } from "./projects";
 import "./styles/homePage.css";
 
-function SectionLabel({
-  index,
-  title,
-  detail,
-}: {
-  index: string;
-  title: string;
-  detail: string;
-}) {
-  return (
-    <div className="sectionLabel chapterLabel">
-      <span>
-        <b>{index}</b> / {title}
-      </span>
-      <span>{detail}</span>
-    </div>
-  );
-}
+const featured = ["Satellite Tracker", "Fluid Simulation"].flatMap((title) =>
+  projects.filter((project) => project.title === title),
+);
 
 export default function Home() {
   return (
-    <main id="main-content" className="homePage">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="heroEyebrow">
-          <span className="availability"><i aria-hidden="true" /> Available for select projects</span>
-          <span><b className="heroIndex">01.00</b> / Home / 2026</span>
-        </div>
-
-        <div className="heroComposition">
-          <h1 id="hero-title" className="heroTitle">
-            <span>Irian</span>
-            <span>Software</span>
-            <span>Engineer.</span>
+    <main id="main-content" className="flightHome">
+      <section className="flightHero" aria-labelledby="intro">
+        <div className="flightIntro">
+          <h1 id="intro">
+            Irian <br />Durian<span>.</span>
           </h1>
-
-        <figure className="portrait">
-            <div className="portraitImage" data-tilt>
-              <Image
-                src="/headshot.png"
-                alt="Portrait of Irian Durian"
-                width={500}
-                height={500}
-                priority
-              />
-            </div>
-            <figcaption>
-              <span>Portrait_001</span>
-              <span>IRN / 001</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div className="heroFooter">
-          <p>Creative development / graphics / game systems</p>
-          <a href="#interactive-space">Enter the workspace ↓</a>
-        </div>
-      </section>
-
-      <section id="interactive-space" className="artifactSection" aria-labelledby="artifact-title">
-        <SectionLabel index="01.01" title="Interactive workspace" detail="WebGL / Three.js" />
-        <div className="artifactHeading" data-reveal>
-          <h2 id="artifact-title">A digital artifact, not a background.</h2>
-          <p>
-            An interactive room built in real time. Drag to rotate, scroll to zoom,
-            and explore the scene.
+          <p className="flightRole">Software engineer</p>
+          <p className="flightFocus">
+            Real-time graphics, physical simulation, and interactive systems.
           </p>
+          <Link className="flightAction" href="/pages/projects">
+            Project archive <span aria-hidden="true">→</span>
+          </Link>
         </div>
-
-        <div className="roomFrame" data-reveal="media">
-          <div className="frameLabel frameLabelTop">Artifact / 001</div>
-          <Room />
-          <div className="frameLabel frameLabelBottom">
-            <span>Drag to rotate</span>
-            <span>Three.js / GLTF / WebGL</span>
-          </div>
+        <AircraftDrawing />
+      </section>
+      <section className="featuredWork" aria-labelledby="work">
+        <header>
+          <h2 id="work">Selected projects</h2>
+          <Link href="/pages/projects">Full archive ↗</Link>
+        </header>
+        <div className="featuredGrid">
+          {featured.map((p) => (
+            <a
+              href={p.href}
+              key={p.index}
+              className="featuredProject"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div className="fileMeta"><span>{p.type}</span><span>{p.year}</span></div>
+              <div className="projectPreview">
+                <Image
+                  src={p.media.replace(".gif", "-preview.jpg")}
+                  alt={p.alt}
+                  width={720}
+                  height={405}
+                  sizes="(max-width: 560px) 94vw, 46vw"
+                />
+              </div>
+              <div className="projectCaption">
+                <h3>{p.title}</h3>
+                <span aria-hidden="true">↗</span>
+              </div>
+              <small>{p.stack}</small>
+            </a>
+          ))}
         </div>
       </section>
-
-      <section className="profileSection" aria-labelledby="profile-title">
-        <SectionLabel index="01.02" title="Profile" detail="Art × Engineering" />
-        <div className="profileGrid" data-reveal>
-          <h2 id="profile-title">I build software where engineering meets interaction.</h2>
-          <div className="profileCopy">
-            <p>
-              I’m a creative software engineer focused on expressive interfaces,
-              real-time graphics, physical simulations, and playful systems.
-            </p>
-            <Link className="textLink" href="/pages/about">
-              Read my story <span>↗</span>
-            </Link>
-          </div>
+      <section className="flightProfile">
+        <Image src="/headshot.png" width={96} height={96} alt="Irian Durian" />
+        <div>
+          <h2>About me</h2>
+          <p>
+            I build interactive software, teach game development, and explore
+            the space between art and engineering.
+          </p>
+          <Link href="/pages/about">Read my story ↗</Link>
         </div>
-      </section>
-
-      <section className="contactSection" aria-labelledby="contact-title">
-        <SectionLabel index="01.03" title="Contact" detail="Open to collaboration" />
-        <div className="contactGrid" data-reveal>
-          <h2 id="contact-title">Let’s make something worth exploring.</h2>
-          <a
-            className="contactAction"
-            href="https://www.linkedin.com/in/iriandurian/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Start a conversation <span>↗</span>
-          </a>
-        </div>
+        <a
+          href="https://www.linkedin.com/in/iriandurian/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Get in touch ↗
+        </a>
       </section>
     </main>
   );

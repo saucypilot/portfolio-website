@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { JetBrains_Mono } from "next/font/google";
+
 import ThemeToggle from "./components/themeToggle";
 import MotionSystem from "./components/MotionSystem";
 import Providers from "./provider";
-import "./globals.css";
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-});
+import "./drafting.css";
 
 const productionUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -47,7 +42,7 @@ const navigation = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/pages/projects" },
   { label: "About", href: "/pages/about" },
-  { label: "Capabilities", href: "/pages/skills" },
+  { label: "Skills", href: "/pages/skills" },
 ];
 
 export default function RootLayout({
@@ -57,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={jetBrainsMono.variable}>
+      <body>
         <Providers>
           <MotionSystem />
           <a className="skipLink" href="#main-content">
@@ -66,7 +61,7 @@ export default function RootLayout({
 
           <header className="siteHeader">
             <Link className="wordmark" href="/" aria-label="Irian Durian, home">
-              IRIAN<sup>®</sup>
+              Irian Durian
             </Link>
 
             <nav className="siteNav" aria-label="Primary navigation">
@@ -88,7 +83,7 @@ export default function RootLayout({
 
           <footer className="siteFooter">
             <div className="footerMeta">
-              <span>© {new Date().getFullYear()} IRIAN DURAN</span>
+              <span>© {new Date().getFullYear()} IRIAN DURIAN</span>
               <span>DESIGNED + BUILT INDEPENDENTLY</span>
             </div>
 
