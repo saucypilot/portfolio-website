@@ -1,230 +1,88 @@
 .projectsPage {
   width: min(100%, var(--max-width));
-  margin: 0 auto;
-  padding: calc(var(--header-height) + 2rem) var(--page-gutter) clamp(6rem, 10vw, 10rem);
+  margin: var(--header-height) auto 0;
+  padding: 2rem var(--page-gutter);
 }
-
-.archiveKicker,
-.archiveIntro {
+.programList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.programList a {
+  padding: 0.85rem;
+  background: var(--paper);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+.programList a:hover {
+  color: var(--signal);
+  text-decoration: underline;
+}
+.program {
+  margin: 2rem 0;
+  border: 1px solid var(--ink);
+}
+.program header {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--ink);
-  font-size: 0.65rem;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  padding: 1rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
-
-.archiveKicker b {
-  color: var(--signal);
+.program h2 {
+  margin: 0 auto 0 0;
+  font: 700 clamp(1.15rem, 2vw, 2rem) var(--font-archivo-black);
 }
-
-.archiveIntro {
-  align-items: flex-end;
+.programBody {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+}
+.programMedia {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-right: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.programMedia :is(img, video) {
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+}
+.programSpecs {
+  padding: 1.25rem;
+  line-height: 1.55;
+  font-size: 0.89rem;
+}
+.programSpecs dl {
+  margin: 0;
+}
+.programSpecs dt,
+.program header span:first-child {
+  color: var(--signal);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.programSpecs dd {
+  margin: 0.45rem 0 1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--rule);
 }
-
-.archiveIntro p {
-  max-width: 60ch;
-  margin: 0;
-  font-size: clamp(0.8rem, 1.2vw, 1rem);
-  line-height: 1.7;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.archiveIntro span {
-  color: var(--muted);
-  text-align: right;
-}
-
-.projectIndex {
-  padding-top: clamp(5rem, 10vw, 10rem);
-}
-
-.archiveProject {
-  display: grid;
-  grid-template-columns: minmax(170px, 0.35fr) minmax(0, 1.15fr) minmax(250px, 0.5fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.5rem, 3vw, 3rem) 0 clamp(4rem, 8vw, 8rem);
-  border-top: 1px solid var(--ink);
-}
-
-.archiveProject > * {
-  min-width: 0;
-}
-
-.archiveProject:nth-child(even) {
-  grid-template-columns: minmax(250px, 0.5fr) minmax(0, 1.15fr) minmax(170px, 0.35fr);
-}
-
-.archiveProject:nth-child(even) .archiveProjectMeta {
-  order: 3;
-}
-
-.archiveProject:nth-child(even) .archiveProjectCopy {
-  order: -1;
-}
-
-.archiveProjectMeta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.archiveProjectMeta > div {
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--rule);
-}
-
-.archiveProjectMeta span:not(.projectNumber) {
-  color: var(--muted);
-}
-
-.archiveProjectMeta p {
-  margin: 0.3rem 0 0;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.projectNumber {
-  position: sticky;
-  top: calc(var(--header-height) + 3.25rem);
-  align-self: flex-start;
-  margin-bottom: auto;
-  color: var(--signal);
-  font-family: var(--font-archivo-black), sans-serif;
-  font-size: clamp(2rem, 3.25vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.archiveMedia {
-  align-self: start;
-  display: block;
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: var(--ink);
-}
-
-.archiveMedia img,
-.archiveMedia video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.82) contrast(1.04);
-  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 250ms ease;
-}
-
-.archiveMedia:hover img,
-.archiveMedia:focus-visible img,
-.archiveMedia:hover video,
-.archiveMedia:focus-visible video {
-  transform: scale(1.025);
-  filter: saturate(1) contrast(1.04);
-}
-
-.archiveProjectCopy {
-  align-self: end;
-  min-width: 0;
-  max-width: 100%;
-  container-type: inline-size;
-}
-
-.archiveProjectCopy h2 {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-archivo-black), sans-serif;
-  font-size: clamp(2rem, 14cqw, 3.75rem);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
-  text-transform: uppercase;
-}
-
-.archiveProjectCopy > p {
-  margin: 0 0 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.archiveProjectCopy > a {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.archiveProjectCopy > a span {
-  color: var(--signal);
-}
-
-@media (max-width: 1000px) {
-  .archiveProject,
-  .archiveProject:nth-child(even) {
-    grid-template-columns: minmax(130px, 0.3fr) minmax(0, 1fr);
-  }
-
-  .archiveProjectCopy,
-  .archiveProject:nth-child(even) .archiveProjectCopy {
-    grid-column: 2;
-    order: initial;
-  }
-
-  .archiveProjectCopy h2 {
-    font-size: clamp(2.25rem, 9cqw, 4rem);
-  }
-
-  .archiveProject:nth-child(even) .archiveProjectMeta {
-    order: initial;
-  }
-}
-
-@media (max-width: 650px) {
-  .archiveIntro span {
-    display: none;
-  }
-
-  .archiveProject,
-  .archiveProject:nth-child(even) {
+@media (max-width: 800px) {
+  .programBody {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
   }
-
-  .archiveProjectMeta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  .programMedia {
+    border: 0;
+    border-bottom: 1px solid var(--ink);
   }
-
-  .projectNumber {
-    position: static;
-    grid-column: 1 / -1;
-    margin: 0 0 1rem;
-  }
-
-  .archiveProjectCopy,
-  .archiveProject:nth-child(even) .archiveProjectCopy {
-    grid-column: 1;
-  }
-
-  .archiveProjectCopy h2 {
-    font-size: clamp(2.25rem, 13vw, 4rem);
+  .program header {
+    flex-wrap: wrap;
   }
 }

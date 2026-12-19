@@ -69,7 +69,7 @@
 }
 
 .storySection {
-  padding-top: clamp(6rem, 12vw, 12rem);
+  padding-top: 2rem;
 }
 
 .storyChapter {
@@ -123,14 +123,14 @@
 }
 
 .aboutStatement {
-  margin: clamp(6rem, 12vw, 12rem) 0;
+  margin: 2rem 0;
   padding: clamp(2rem, 5vw, 5rem) 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
 
 .experienceSection {
-  padding-top: clamp(6rem, 12vw, 12rem);
+  padding-top: 2rem;
 }
 
 .experienceIntro {

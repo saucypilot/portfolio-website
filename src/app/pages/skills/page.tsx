@@ -46,13 +46,13 @@ export default function SkillsPage() {
     <main id="main-content" className="skillsPage">
       <header className="skillsHero">
         <div className="skillsLabel chapterLabel">
-          <span><b>04.00</b> / Capabilities</span>
-          <span>Tools follow ideas</span>
+          <span><b>IR–004</b> / Systems</span>
+          <span>Sheet 04 / 04</span>
         </div>
-        <h1>What I<br />Build With.</h1>
+        <h1>Technical competencies</h1>
         <p>
           A focused working set for building visual, interactive, and technically
-          ambitious software—not a wall of logos.
+          ambitious software.
         </p>
       </header>
 

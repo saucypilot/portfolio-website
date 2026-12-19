@@ -37,7 +37,7 @@
 }
 
 .capabilityList {
-  padding-top: clamp(6rem, 12vw, 12rem);
+  padding-top: 2rem;
 }
 
 .capabilityRow {
@@ -101,7 +101,7 @@
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   gap: clamp(2rem, 8vw, 10rem);
-  margin-top: clamp(6rem, 12vw, 12rem);
+  margin-top: 2rem;
   padding: clamp(2rem, 5vw, 5rem) 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
@@ -155,7 +155,7 @@
   justify-content: space-between;
   gap: 2rem;
   align-items: flex-end;
-  padding-top: clamp(4rem, 8vw, 8rem);
+  padding-top: 2rem;
 }
 
 .skillsCta p {

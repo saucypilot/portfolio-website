@@ -215,7 +215,7 @@ export default function AircraftDrawing() {
     <figure className="aircraftSheet">
       <figcaption>
         <strong>Experimental aircraft</strong>
-        <span>General arrangement</span>
+        <span>General arrangement · NTS</span>
       </figcaption>
       <svg
         className="aircraftPlot"
@@ -241,7 +241,7 @@ export default function AircraftDrawing() {
           <path d="M14 26h24m-12-12v24 M582 26h24m-12-12v24 M14 324h24m-12-12v24 M582 324h24m-12-12v24" />
         </g>
         {angle.name === "Plan" ? <PlanDrawing /> : (
-        <g className="airframe" stroke="currentColor" strokeLinejoin="round">
+        <g className="airframe" stroke="#344450" strokeLinejoin="round">
           {faces.map((f) => (
             <polygon
               key={f.id}

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #fcfdfd;
-  --ink: #17354a;
-  --signal: #a62f2b;
+  --paper: #faf9f4;
+  --ink: #222b30;
+  --signal: #a7352c;
   --muted: #5e6668;
   --rule: rgb(30 30 29 / 20%);
   --header-height: 72px;
   --page-gutter: clamp(1rem, 3vw, 2.5rem);
-  --max-width: 1600px;
+  --max-width: 1360px;
   --font-jetbrains-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --font-archivo-black: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-archivo-black: Bahnschrift, "Arial Narrow", Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -53,9 +53,7 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   background-color: var(--paper);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+
   color: var(--ink);
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 15px;
@@ -70,8 +68,11 @@ main {
   margin: clamp(1.8rem, 4vw, 4rem) 0;
   padding-left: clamp(1rem, 2vw, 2rem);
   border-left: 3px solid var(--signal);
-  font: 700 clamp(3rem, 7vw, 7rem)/.96 Arial, sans-serif;
-  letter-spacing: -.055em;
+  font:
+    700 clamp(1.7rem, 4vw, 4rem) / 0.96 Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .scrollProgress {
@@ -324,7 +325,6 @@ a:focus-visible {
   transform: rotate(135deg) scale(0.82);
 }
 
-
 .siteFooter {
   width: min(100%, var(--max-width));
   margin: 0 auto;
@@ -418,5 +418,50 @@ a:focus-visible {
 
   [data-tilt] {
     transform: none !important;
+  }
+}
+
+body {
+  --drawing: #18364a;
+}
+.dark body {
+  --drawing: #d7ecff;
+}
+main .chapterLabel {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem;
+  border: 1px solid var(--ink);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+main
+  :is(
+    .storyChapter,
+    .experienceRow,
+    .capabilityRow,
+    .workingSet,
+    .aboutLead,
+    .experienceIntro,
+    .interestsIntro
+  ) {
+  padding: 1.5rem 1rem;
+  border-inline: 1px solid var(--rule);
+}
+main:is(.aboutPage, .skillsPage) :is(h2, h3) {
+  font: 700 clamp(1.15rem, 2vw, 2rem) / 1.15 var(--font-archivo-black);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+@media (max-width: 760px) {
+  .siteNav ol {
+    gap: 0.35rem;
+  }
+  .siteNav a {
+    font-size: 0.63rem;
+    letter-spacing: 0;
+  }
+  .siteNav a span {
+    display: none;
   }
 }

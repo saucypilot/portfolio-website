@@ -49,10 +49,10 @@ export default function AboutPage() {
     <main id="main-content" className="aboutPage">
       <header className="aboutHero">
         <div className="aboutLabel chapterLabel">
-          <span><b>03.00</b> / Profile</span>
-          <span>Art × Engineering</span>
+          <span><b>IR–003</b> / Irian Durian</span>
+          <span>Sheet 03 / 04</span>
         </div>
-        <h1>Art.<br />Code.<br />Curiosity.</h1>
+        <h1>Personnel record</h1>
         <div className="aboutLead">
           <p>
             I’m a creative software engineer, AI Community Operations Intern at Lockheed
@@ -118,7 +118,7 @@ export default function AboutPage() {
           <span>2023—Present</span>
         </div>
         <div className="experienceIntro" data-reveal>
-          <h2 id="experience-title">Building, teaching, and enabling teams.</h2>
+          <h2 id="experience-title">Employment history</h2>
           <p>
             A mix of engineering, community leadership, and hands-on education informs
             the way I approach digital products.
@@ -144,10 +144,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <blockquote className="aboutStatement" data-reveal>
-        <span>Working principle / 001</span>
-        <p>“Make it useful. Make it clear. Then give it a point of view.”</p>
-      </blockquote>
+      
 
       <section className="interestsSection" aria-labelledby="interests-title">
         <div className="aboutLabel chapterLabel">
@@ -155,7 +152,7 @@ export default function AboutPage() {
           <span>Interactive index</span>
         </div>
         <div className="interestsIntro" data-reveal>
-          <h2 id="interests-title">Other things that keep me curious.</h2>
+          <h2 id="interests-title">Interests and models</h2>
           <p>Use the controls or arrow keys to move through the collection.</p>
         </div>
         <InterestsShowcaseClient />
