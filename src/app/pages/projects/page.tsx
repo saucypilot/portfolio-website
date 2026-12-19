@@ -38,21 +38,23 @@ export default function ProjectsPage() {
             <h2>{p.title}</h2>
             <span>{p.year}</span>
           </header>
-          <div className="programBody">
-            <div className="programMedia">
-              {p.mediaType === "video" ? (
-                <ProjectVideo
-                  src={p.media}
-                  muted
-                  loop
-                  controls
-                  playsInline
-                  aria-label={p.alt}
-                />
-              ) : (
-                <Image src={p.media} alt={p.alt} width={1400} height={880} />
-              )}
-            </div>
+          <div className={p.media ? "programBody" : "programBody programBodyText"}>
+            {p.media && (
+              <div className="programMedia">
+                {p.mediaType === "video" ? (
+                  <ProjectVideo
+                    src={p.media}
+                    muted
+                    loop
+                    controls
+                    playsInline
+                    aria-label={p.alt}
+                  />
+                ) : (
+                  <Image src={p.media} alt={p.alt} width={1400} height={880} />
+                )}
+              </div>
+            )}
             <div className="programSpecs">
               <dl>
                 <dt>Discipline</dt>
@@ -62,9 +64,11 @@ export default function ProjectsPage() {
                 <dt>Implementation</dt>
                 <dd>{p.stack}</dd>
               </dl>
-              <a href={p.href} target="_blank" rel="noreferrer">
-                {p.linkLabel ?? "View source"} ↗
-              </a>
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noreferrer">
+                  {p.linkLabel ?? "View source"} ↗
+                </a>
+              )}
             </div>
           </div>
         </article>

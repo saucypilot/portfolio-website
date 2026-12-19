@@ -4,41 +4,52 @@ import "../../styles/skillsPage.css";
 
 export const metadata: Metadata = {
   title: "Capabilities",
-  description: "Creative development, graphics, simulation, and product engineering capabilities.",
+  description:
+    "Creative development, graphics, simulation, and product engineering capabilities.",
 };
 
 const capabilities = [
   {
     index: "04.01",
-    title: "Creative Development",
-    description: "Expressive, responsive interfaces where typography, motion, and interaction work as one system.",
-    tools: "TypeScript / React / Next.js / Three.js / Framer Motion",
+    title: "Software Platforms",
+    description:
+      "Web applications and data systems shaped around operational workflows, access controls, and clear interfaces.",
+    tools: "TypeScript / React / Next.js / Node.js / PostgreSQL",
   },
   {
     index: "04.02",
     title: "Graphics + Simulation",
-    description: "Real-time visual systems, physical experiments, procedural scenes, and performance-minded rendering.",
+    description:
+      "Real-time visual systems, physical experiments, procedural scenes, and performance-minded rendering.",
     tools: "C++ / WebGL / OpenGL / SDL2 / GLSL / Blender",
   },
   {
     index: "04.03",
-    title: "Games + Interactive Systems",
-    description: "Playful mechanics and teaching tools designed around clear feedback, feel, and exploration.",
-    tools: "Unity / C# / Lua / Roblox Studio / MCreator",
+    title: "Drone + Cloud Systems",
+    description:
+      "Fleet tools, data integrations, and exploratory computer vision for unmanned aircraft operations.",
+    tools: "REST APIs / Azure / Snowflake / Docker / Kubernetes",
   },
   {
     index: "04.04",
-    title: "Computer Vision + AI",
-    description: "Practical experiments using visual analysis and machine learning to interpret real-world inputs.",
-    tools: "Python / OpenCV / MediaPipe / Gemini API",
+    title: "Computer Vision + AI Research",
+    description:
+      "Vision systems and retrieval-based AI research for driver awareness and manufacturing diagnosis.",
+    tools: "Python / OpenCV / MediaPipe / RAG / Knowledge Graphs",
   },
 ];
 
 const workingSet = [
-  ["Languages", "TypeScript / JavaScript / C++ / C# / Python / Java / Kotlin / Lua"],
-  ["Platforms", "Web / Windows / Linux / Android"],
-  ["Workflow", "Git / GitHub / VS Code / Visual Studio / Figma / Obsidian"],
-  ["Currently exploring", "Machine learning / Shader art / Creative tooling"],
+  [
+    "Languages",
+    "C++ / C / Python / JavaScript / TypeScript / Java / C# / SQL / GLSL",
+  ],
+  ["Platforms", "Web / Android / Linux / Azure / Snowflake"],
+  [
+    "Workflow",
+    "Git / GitLab / CI/CD / Docker / Kubernetes / PostgreSQL / Firebase",
+  ],
+  ["Currently exploring", "UAS systems / Manufacturing AI / Graphics"],
 ];
 
 export default function SkillsPage() {
@@ -46,13 +57,15 @@ export default function SkillsPage() {
     <main id="main-content" className="skillsPage">
       <header className="skillsHero">
         <div className="skillsLabel chapterLabel">
-          <span><b>IR–004</b> / Systems</span>
+          <span>
+            <b>IR–004</b> / Systems
+          </span>
           <span>Sheet 04 / 04</span>
         </div>
         <h1>Technical competencies</h1>
         <p>
-          A focused working set for building visual, interactive, and technically
-          ambitious software.
+          A focused working set for building visual, interactive, and
+          technically ambitious software.
         </p>
       </header>
 
@@ -70,7 +83,11 @@ export default function SkillsPage() {
         ))}
       </section>
 
-      <section className="workingSet" aria-labelledby="working-set-title" data-reveal>
+      <section
+        className="workingSet"
+        aria-labelledby="working-set-title"
+        data-reveal
+      >
         <div>
           <span>04.05 / Extended set</span>
           <h2 id="working-set-title">Extended working set</h2>
@@ -87,7 +104,9 @@ export default function SkillsPage() {
 
       <section className="skillsCta" data-reveal>
         <p>See how these capabilities turn into finished work.</p>
-        <Link href="/pages/projects">Explore selected projects <span>↗</span></Link>
+        <Link href="/pages/projects">
+          Explore selected projects <span>↗</span>
+        </Link>
       </section>
     </main>
   );

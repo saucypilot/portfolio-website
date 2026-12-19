@@ -41,6 +41,9 @@
   display: grid;
   grid-template-columns: 1.65fr 1fr;
 }
+.programBodyText {
+  grid-template-columns: 1fr;
+}
 .programMedia {
   display: grid;
   place-items: center;

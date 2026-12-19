@@ -11,53 +11,62 @@ export const metadata: Metadata = {
 
 const experience = [
   {
-    period: "May 2026 — Present",
-    role: "AI Community Operations Intern",
+    period: "Sep 2026 — Present",
+    role: "Software and Drone Engineering Intern",
+    organization: "DFW International Airport",
+    summary:
+      "Building a UAS operations portal for fleet visibility and shared drone workflows. My work covers data models, API design, cloud integration, and computer vision research for aerial inspection.",
+    detail: "Drone operations / Enterprise software",
+  },
+  {
+    period: "Sep 2026 — Present",
+    role: "Undergraduate Researcher — AI & Manufacturing",
+    organization: "University of Texas at Arlington",
+    summary:
+      "Researching a human-guided AI system for diagnosing defects in wire arc additive manufacturing, combining retrieval, knowledge graphs, and operator feedback.",
+    detail: "Manufacturing / AI research",
+  },
+  {
+    period: "May 2026 — Sep 2026",
+    role: "AI Operations and DevOps Engineering Intern",
     organization: "Lockheed Martin",
     summary:
-      "Designing enterprise GenAI enablement around prompt engineering, AI coding assistants, RAG, and agentic workflows while supporting an applications team using Agile, Scrum, and DevOps practices.",
-    detail: "AI enablement / Developer tooling",
-  },
-  {
-    period: "Jan 2023 — Present",
-    role: "Game Development Instructor",
-    organization: "Code Ninjas",
-    summary:
-      "Teaching physics, input handling, game loops, and state management to 100+ students while creating debugging workflows across 200+ game-development modules.",
-    detail: "100+ students / 200+ modules",
-  },
-  {
-    period: "Aug 2025 — Jan 2026",
-    role: "Director",
-    organization: "ACM",
-    summary:
-      "Led a 100+ member program, delivered 15+ DSA and full-stack workshops, managed 10+ educators, and helped organize hackathons and speaker events.",
-    detail: "Community leadership / Education",
+      "Helped turn employee feedback into actionable engineering issues through GitLab integrations, supported deployment workflows, and taught AI development concepts across technical teams.",
+    detail: "Developer operations / AI enablement",
   },
   {
     period: "Jan 2024 — Dec 2024",
-    role: "Tech Lead",
+    role: "Tech Lead Developer",
     organization: "HackUTA / ACM",
     summary:
-      "Led the HackUTA website's development and refactoring, supporting 900+ applications and 400+ live check-ins with authentication, participant tracking, and barcode verification.",
-    detail: "Event platform / 900+ applicants",
+      "Led a six-person team in rebuilding a hackathon platform that handled applications, participant tracking, and barcode-based check-in.",
+    detail: "Next.js / MongoDB / Authentication",
+  },
+  {
+    period: "Jan 2023 — Sep 2026",
+    role: "Game Development Instructor",
+    organization: "Code Ninjas",
+    summary:
+      "Taught programming, robotics, and game development to more than 100 students while debugging classroom software and robotics projects.",
+    detail: "Technical education / Unity / C#",
   },
 ];
-
 export default function AboutPage() {
   return (
     <main id="main-content" className="aboutPage">
       <header className="aboutHero">
         <div className="aboutLabel chapterLabel">
-          <span><b>IR–003</b> / Irian Durian</span>
+          <span>
+            <b>IR–003</b> / Irian Durian
+          </span>
           <span>Sheet 03 / 04</span>
         </div>
         <h1>Personnel record</h1>
         <div className="aboutLead">
           <p>
-            I’m a creative software engineer, AI Community Operations Intern at Lockheed
-            Martin, and Game Development Instructor at Code Ninjas. I build at the point
-            where visual craft, technical systems, and playful interaction meet.
+            I am a computer science student at UTA building software for drone
+            operations and researching AI for manufacturing. I also work across
+            interactive graphics, simulation, and technical education.
           </p>
           <div className="aboutLeadMeta">
             <span>B.S. Computer Science / UTA / Expected 2027</span>
@@ -74,10 +83,10 @@ export default function AboutPage() {
           <h2>Before the code</h2>
           <div>
             <p>
-              I grew up wanting to become a comic artist. Drawing taught me to notice
-              composition, rhythm, and small visual decisions. Chess and engineering
-              gave that curiosity a structural side: I wanted to understand why things
-              worked and how to build them myself.
+              I grew up wanting to become a comic artist. Drawing taught me to
+              notice composition, rhythm, and small visual decisions. Chess and
+              engineering gave that curiosity a structural side: I wanted to
+              understand why things worked and how to build them myself.
             </p>
             <span className="storyTag">Origin / Visual thinking</span>
           </div>
@@ -88,10 +97,10 @@ export default function AboutPage() {
           <h2>Finding software</h2>
           <div>
             <p>
-              After flight school became financially out of reach, I found programming
-              through a moment of pure curiosity. One line of Python became a path into
-              web development, graphics, simulations, and a field where art and
-              engineering no longer had to compete.
+              After flight school became financially out of reach, I found
+              programming through a moment of pure curiosity. One line of Python
+              became a path into web development, graphics, simulations, and a
+              field where art and engineering no longer had to compete.
             </p>
             <span className="storyTag">Shift / Python to the web</span>
           </div>
@@ -102,10 +111,10 @@ export default function AboutPage() {
           <h2>What I do now</h2>
           <div>
             <p>
-              I build interactive software, teach game development, and help teams use
-              AI tools thoughtfully. My current work spans creative front-end systems,
-              graphics programming, simulation, developer enablement, and technical
-              education.
+              I build interactive software, teach game development, and help
+              teams use AI tools thoughtfully. My current work spans creative
+              front-end systems, graphics programming, simulation, developer
+              enablement, and technical education.
             </p>
             <Link href="/pages/skills">Explore my capabilities ↗</Link>
           </div>
@@ -114,20 +123,28 @@ export default function AboutPage() {
 
       <section className="experienceSection" aria-labelledby="experience-title">
         <div className="aboutLabel chapterLabel">
-          <span><b>03.04</b> / Experience</span>
+          <span>
+            <b>03.04</b> / Experience
+          </span>
           <span>2023—Present</span>
         </div>
         <div className="experienceIntro" data-reveal>
           <h2 id="experience-title">Employment history</h2>
           <p>
-            A mix of engineering, community leadership, and hands-on education informs
-            the way I approach digital products.
+            A mix of engineering, community leadership, and hands-on education
+            informs the way I approach digital products.
           </p>
         </div>
         <div className="experienceList">
           {experience.map((item, index) => (
-            <article className="experienceRow" key={`${item.organization}-${item.role}`} data-reveal>
-              <span className="experienceNumber">{String(index + 1).padStart(2, "0")}</span>
+            <article
+              className="experienceRow"
+              key={`${item.organization}-${item.role}`}
+              data-reveal
+            >
+              <span className="experienceNumber">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <div className="experienceRole">
                 <h3>{item.role}</h3>
                 <p>{item.organization}</p>
@@ -144,11 +161,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      
-
       <section className="interestsSection" aria-labelledby="interests-title">
         <div className="aboutLabel chapterLabel">
-          <span><b>03.05</b> / Outside the screen</span>
+          <span>
+            <b>03.05</b> / Outside the screen
+          </span>
           <span>Interactive index</span>
         </div>
         <div className="interestsIntro" data-reveal>

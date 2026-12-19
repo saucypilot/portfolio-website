@@ -4,7 +4,7 @@ import AircraftDrawing from "./components/AircraftDrawing";
 import { projects } from "./projects";
 import "./styles/homePage.css";
 
-const featured = ["Satellite Tracker", "Fluid Simulation"].flatMap((title) =>
+const featured = ["Satellite Tracker", "Drowsiness Detector"].flatMap((title) =>
   projects.filter((project) => project.title === title),
 );
 
@@ -16,9 +16,7 @@ export default function Home() {
         <div className="flightIntro">
           <h1 id="intro">Irian Durian</h1>
           <p className="flightRole">Software engineer</p>
-          <p className="flightFocus">
-            Graphics / Simulation / Interactive systems
-          </p>
+          <p className="flightFocus">Drone software / AI research / Graphics</p>
           <div className="sheetId">
             IR–001 <span>Sheet 01 / 04</span>
           </div>
@@ -43,15 +41,21 @@ export default function Home() {
                 <span>{p.type}</span>
                 <span>{p.year}</span>
               </div>
-              <div className="projectPreview">
-                <Image
-                  src={p.media.replace(".gif", "-preview.jpg")}
-                  alt={p.alt}
-                  width={720}
-                  height={405}
-                  sizes="(max-width: 560px) 94vw, 46vw"
-                />
-              </div>
+              {p.media && (
+                <div className="projectPreview">
+                  <Image
+                    src={
+                      p.media.endsWith(".gif")
+                        ? p.media.replace(".gif", "-preview.jpg")
+                        : p.media
+                    }
+                    alt={p.alt}
+                    width={720}
+                    height={405}
+                    sizes="(max-width: 560px) 94vw, 46vw"
+                  />
+                </div>
+              )}
               <div className="projectCaption">
                 <h3>{p.title}</h3>
                 <span aria-hidden="true">↗</span>

@@ -5,14 +5,37 @@ type Project = {
   type: string;
   stack: string;
   year: string;
-  media: string;
+  media?: string;
   mediaType?: "video";
   alt: string;
-  href: string;
+  href?: string;
   linkLabel?: string;
 };
 
 export const projects: Project[] = [
+  {
+    index: "02.00",
+    title: "MavGrades",
+    description:
+      "A university analytics platform used by more than 10,000 people. Its search system draws on more than 50,000 records and was tuned for faster results.",
+    type: "Education Analytics",
+    stack: "React / Next.js / SQLite",
+    year: "2026",
+
+    alt: "MavGrades university analytics platform",
+  },
+  {
+    index: "02.10",
+    title: "TallyCat",
+    description:
+      "An Android inventory tool for tracking equipment, checkout activity, and returns through QR codes and Firestore transactions.",
+    type: "Android Application",
+    stack: "Java / Android SDK / Firebase",
+    year: "2026",
+
+    alt: "TallyCat inventory system illustration",
+  },
+
   {
     index: "02.01",
     title: "Fluid Simulation",
@@ -67,7 +90,7 @@ export const projects: Project[] = [
     index: "02.05",
     title: "Sand Simulator",
     description:
-      "A real-time granular physics playground combining falling sand, gravity-driven circles, damping, and collision response.",
+      "A C++ cellular simulator combining falling particles with rigid-body motion on a large interactive grid.",
     type: "Physics Simulation",
     stack: "C++ / SDL2",
     year: "2025",
@@ -117,9 +140,9 @@ export const projects: Project[] = [
     index: "02.09",
     title: "Satellite Tracker",
     description:
-      "An interactive satellite-tracking experience for exploring orbital position and trajectory data in real time.",
+      "A live orbital visualization of thousands of spacecraft, with trajectory playback and ground-station pass predictions.",
     type: "Data Visualization",
-    stack: "JavaScript / Satellite APIs",
+    stack: "JavaScript / Three.js / SGP4 / CelesTrak",
     year: "2026",
     media: "/projectPageAssets/satelliteTracker.gif",
     alt: "Satellite Tracker interface visualizing orbital data",
