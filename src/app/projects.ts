@@ -22,7 +22,10 @@ export const projects: Project[] = [
     stack: "React / Next.js / SQLite",
     year: "2026",
 
-    alt: "MavGrades university analytics platform",
+    alt: "MavGrades course and professor search homepage",
+    media: "/projectPageAssets/mavgrades.png",
+    href: "https://www.mavgrades.com/",
+    linkLabel: "Live site",
   },
   {
     index: "02.10",
@@ -33,7 +36,10 @@ export const projects: Project[] = [
     stack: "Java / Android SDK / Firebase",
     year: "2026",
 
-    alt: "TallyCat inventory system illustration",
+    alt: "Artwork from the TallyCat inventory app",
+    media: "/projectPageAssets/tallycat.png",
+    href: "https://github.com/saucypilot/inventory-tracker",
+    linkLabel: "View source",
   },
 
   {
@@ -127,12 +133,12 @@ export const projects: Project[] = [
     index: "02.08",
     title: "Xquisite Dance",
     description:
-      "A focused marketing site for a dance studio, giving families a clear path to explore programs and connect with the team.",
+      "A site for the UTA social dance club with class information, videos, and community links.",
     type: "Client Website",
     stack: "React / Next.js",
     year: "2024",
     media: "/projectPageAssets/xquisite.png",
-    alt: "Xquisite Dance Center website",
+    alt: "Xquisite Dance Center homepage for the UTA social dance club",
     href: "https://xquisitedancecenter.vercel.app/",
     linkLabel: "Live site",
   },
