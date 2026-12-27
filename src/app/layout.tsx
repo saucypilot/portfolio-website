@@ -40,9 +40,9 @@ export const metadata: Metadata = {
 
 const navigation = [
   { label: "Overview", href: "/" },
-  { label: "Programs", href: "/pages/projects" },
-  { label: "Personnel", href: "/pages/about" },
-  { label: "Systems", href: "/pages/skills" },
+  { label: "Projects", href: "/pages/projects" },
+  { label: "About", href: "/pages/about" },
+  { label: "Skills", href: "/pages/skills" },
 ];
 
 export default function RootLayout({

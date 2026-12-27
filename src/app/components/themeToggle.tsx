@@ -15,11 +15,12 @@ export default function ThemeToggle() {
     <button
       className="themeToggle"
       type="button"
+      disabled={!mounted}
       onClick={() => {
         const currentlyDark = document.documentElement.classList.contains("dark");
         setTheme(currentlyDark ? "light" : "dark");
       }}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      aria-label={mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Change color theme"}
       aria-pressed={isDark}
       data-mounted={mounted}
     >
