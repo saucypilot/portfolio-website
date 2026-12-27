@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3f4f2;
+  --paper: #fffef4;
   --ink: #242d36;
   --signal: #426782;
   --muted: #5c6872;
@@ -15,7 +15,7 @@
 }
 
 :root.dark {
-  --paper: #10151c;
+  --paper: #333333;
   --ink: #dce2e8;
   --signal: #91afc6;
   --muted: #9aa6b2;
