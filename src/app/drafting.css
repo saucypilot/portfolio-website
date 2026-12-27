@@ -3,7 +3,7 @@
 :root {
   --paper: #fffef4;
   --ink: #242d36;
-  --signal: #426782;
+  --signal: #b84a4a;
   --muted: #5c6872;
   --rule: rgb(36 45 54 / 16%);
   --header-height: 72px;
@@ -17,7 +17,7 @@
 :root.dark {
   --paper: #333333;
   --ink: #dce2e8;
-  --signal: #91afc6;
+  --signal: #e07171;
   --muted: #9aa6b2;
   --rule: rgb(190 207 222 / 16%);
   color-scheme: dark;
