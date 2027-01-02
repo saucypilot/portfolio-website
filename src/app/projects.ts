@@ -17,6 +17,21 @@ type Project = {
 
 export const projects: Project[] = [
   {
+    index: "02.11",
+    title: "REENTRY",
+    problem: "Make atmospheric entry and heat-shield behavior easier to explore together.",
+    implementation: "Built an Electron, React, and TypeScript desktop app with two Three.js views and a deterministic physics worker for trajectory, heating, and thermal protection estimates.",
+    result: "A synchronized, scrubbable simulation showing capsule heating, Earth trajectory, and live thermal telemetry across three mission presets.",
+    description:
+      "A desktop visualization of spacecraft reentry, combining capsule heating, Earth trajectory, and heat-shield telemetry on one interactive timeline.",
+    type: "Aerospace Simulation",
+    stack: "Electron / React / TypeScript / Three.js",
+    year: "2026",
+    media: "/projectPageAssets/apollo-reentry.gif",
+    alt: "REENTRY simulation showing an Apollo-style capsule, its Earth trajectory, and thermal telemetry",
+    href: "https://github.com/saucypilot/Spacecraft-thermal-digital-reentry-simulation",
+  },
+  {
     index: "02.00",
     title: "MavGrades",
     problem: "Make university course and professor records searchable.",
